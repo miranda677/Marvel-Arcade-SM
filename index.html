@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="MARVEL ARCADE: um hub escolar de jogos clássicos inspirado no universo dos quadrinhos.">
+  <title>MARVEL ARCADE | Escolha sua batalha</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="runner.css">
+  <link rel="stylesheet" href="thor.css">
+  <link rel="stylesheet" href="memory.css">
+  <script src="script.js" defer></script>
+  <script src="runner.js" defer></script>
+  <script src="thor.js" defer></script>
+  <script src="memory.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="MARVEL ARCADE - início">
+        <span class="brand-mark">MARVEL</span>
+        <span class="brand-subtitle">ARCADE</span>
+      </a>
+      <a class="scores-link" href="#recordes">★ <span>RECORDES</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="status-dot"></span> SEU PRÓXIMO DESAFIO COMEÇA AQUI</p>
+          <h1 id="page-title">MARVEL <span>ARCADE</span></h1>
+          <p class="intro-description">
+            Heróis, ação e diversão em uma coleção de jogos clássicos feita para este projeto escolar.
+            Escolha sua batalha e prepare-se para jogar!
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-burst burst-one"></span>
+          <span class="art-burst burst-two"></span>
+          <span class="art-star">★</span>
+          <span class="art-caption">HORA<br>DO JOGO!</span>
+          <span class="art-dots"></span>
+        </div>
+      </section>
+
+      <section class="games-section" aria-labelledby="games-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SELECIONE SEU MODO DE JOGO</p>
+            <h2 id="games-title"><span class="heading-mark">01</span> ESCOLHA SUA BATALHA</h2>
+          </div>
+          <span class="game-count">4 DESAFIOS</span>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card card-pong">
+            <div class="card-topline"><span>ARCADE CLÁSSICO</span><span class="card-number">01</span></div>
+            <div class="game-art art-pong" aria-hidden="true">
+              <span class="art-label label-left">IRON<br>HERO</span>
+              <span class="pong-ball"></span>
+              <span class="pong-line"></span>
+              <span class="pong-paddle paddle-left"></span>
+              <span class="pong-paddle paddle-right"></span>
+              <span class="art-label label-right">STAR<br>SHIELD</span>
+            </div>
+            <div class="card-copy">
+              <p class="game-tag">DUELO • 2 JOGADORES</p>
+              <h3>MARVEL PONG</h3>
+              <p>Homem de Ferro contra Capitão América. Quem domina a arena?</p>
+              <button class="play-button" type="button" data-game="MARVEL PONG">JOGAR <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <article class="game-card card-runner">
+            <div class="card-topline"><span>DESAFIO DE AÇÃO</span><span class="card-number">02</span></div>
+            <div class="game-art art-runner" aria-hidden="true">
+              <span class="city-building building-one"></span>
+              <span class="city-building building-two"></span>
+              <span class="city-building building-three"></span>
+              <span class="web-line web-one"></span>
+              <span class="web-line web-two"></span>
+              <span class="runner-emblem">S</span>
+              <span class="city-ground"></span>
+              <span class="city-caption">NYC / 08:45</span>
+            </div>
+            <div class="card-copy">
+              <p class="game-tag">CORRIDA • OBSTÁCULOS</p>
+              <h3>SPIDER-MAN RUNNER</h3>
+              <p>Balance pela cidade de Nova York e desvie dos obstáculos.</p>
+              <button class="play-button" type="button" data-game="SPIDER-MAN RUNNER">JOGAR <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <article class="game-card card-space">
+            <div class="card-topline"><span>MISSÃO CÓSMICA</span><span class="card-number">03</span></div>
+            <div class="game-art art-space" aria-hidden="true">
+              <span class="space-star star-a">✦</span>
+              <span class="space-star star-b">·</span>
+              <span class="space-star star-c">✧</span>
+              <span class="planet"></span>
+              <span class="spaceship">▲</span>
+              <span class="cosmic-ray ray-one"></span>
+              <span class="cosmic-ray ray-two"></span>
+              <span class="space-caption">DEEP SPACE</span>
+            </div>
+            <div class="card-copy">
+              <p class="game-tag">ESPAÇO • COMBATE</p>
+              <h3>THOR SPACE BATTLE</h3>
+              <p>Enfrente inimigos cósmicos em uma batalha além das estrelas.</p>
+              <button class="play-button" type="button" data-game="THOR SPACE BATTLE">JOGAR <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <article class="game-card card-memory">
+            <div class="card-topline"><span>TESTE SUA MEMÓRIA</span><span class="card-number">04</span></div>
+            <div class="game-art art-memory" aria-hidden="true">
+              <span class="memory-tile tile-one">★</span>
+              <span class="memory-tile tile-two">?</span>
+              <span class="memory-tile tile-three">✦</span>
+              <span class="memory-tile tile-four">?</span>
+              <span class="memory-tile tile-five">?</span>
+              <span class="memory-tile tile-six">★</span>
+              <span class="memory-caption">ENCONTRE OS PARES</span>
+            </div>
+            <div class="card-copy">
+              <p class="game-tag">RACIOCÍNIO • MEMÓRIA</p>
+              <h3>MARVEL MEMORY</h3>
+              <p>Encontre pares entre heróis e vilões de um universo original.</p>
+              <button class="play-button" type="button" data-game="MARVEL MEMORY">JOGAR <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scores-panel" id="recordes" aria-labelledby="scores-title">
+        <div class="score-icon" aria-hidden="true">★</div>
+        <div>
+          <p class="eyebrow">SEU NOME PODE ESTAR AQUI</p>
+          <h2 id="scores-title">QUADRO DE RECORDES</h2>
+          <p>O placar dos melhores jogadores estará disponível em breve.</p>
+        </div>
+        <button class="scores-button" type="button">VER RECORDES <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MARVEL ARCADE <span class="footer-divider">/</span> PROJETO ESCOLAR</span>
+      <span>FEITO PARA A DIVERSÃO. INSPIRADO NOS QUADRINHOS.</span>
+    </footer>
+  </div>
+
+  <section class="pong-screen" id="pong-screen" aria-labelledby="pong-title" aria-hidden="true" hidden>
+    <div class="pong-shell">
+      <header class="pong-header">
+        <a class="brand pong-brand" href="#" aria-label="Voltar ao MARVEL ARCADE">
+          <span class="brand-mark">MARVEL</span>
+          <span class="brand-subtitle">PONG</span>
+        </a>
+        <button class="pong-button pong-button-secondary" id="pong-back" type="button">← VOLTAR AO HUB</button>
+      </header>
+
+      <main class="pong-main">
+        <div class="pong-title-row">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> BATALHA DOS HERÓIS • 2 JOGADORES</p>
+            <h1 id="pong-title">MARVEL <span>PONG</span></h1>
+          </div>
+          <div class="pong-records" aria-live="polite">
+            <span>VITÓRIAS NO <strong id="record-difficulty">MÉDIO</strong></span>
+            <span class="iron-record">HOMEM DE FERRO <b id="iron-record">0</b></span>
+            <span class="cap-record">CAPITÃO AMÉRICA <b id="cap-record">0</b></span>
+          </div>
+        </div>
+
+        <section class="pong-arena" aria-label="Arena de jogo">
+          <div class="pong-scoreboard" aria-live="polite">
+            <div class="pong-player pong-player-iron"><span>HOMEM DE FERRO</span><strong id="iron-score">0</strong></div>
+            <span class="score-separator">:</span>
+            <div class="pong-player pong-player-cap"><span>CAPITÃO AMÉRICA</span><strong id="cap-score">0</strong></div>
+          </div>
+          <canvas id="pong-canvas" aria-label="Jogo de Pong. Homem de Ferro usa W e S; Capitão América usa as setas para cima e para baixo."></canvas>
+          <div class="pong-overlay" id="pong-menu">
+            <div class="pong-dialog">
+              <p class="eyebrow">ESCOLHA O NÍVEL DO DESAFIO</p>
+              <h2>PREPARE-SE PARA A BATALHA</h2>
+              <div class="difficulty-options" role="group" aria-label="Dificuldade">
+                <button type="button" class="difficulty-button" data-difficulty="easy" aria-pressed="false">FÁCIL</button>
+                <button type="button" class="difficulty-button is-selected" data-difficulty="medium" aria-pressed="true">MÉDIO</button>
+                <button type="button" class="difficulty-button" data-difficulty="hard" aria-pressed="false">DIFÍCIL</button>
+              </div>
+              <p class="pong-help">Homem de Ferro: <kbd>W</kbd> <kbd>S</kbd> <span>•</span> Capitão América: <kbd>↑</kbd> <kbd>↓</kbd></p>
+              <button class="pong-button pong-button-primary" id="pong-start" type="button">INICIAR PARTIDA</button>
+            </div>
+          </div>
+          <div class="pong-overlay" id="pong-pause" hidden>
+            <div class="pong-dialog">
+              <p class="eyebrow">TEMPO FORA</p>
+              <h2>PARTIDA PAUSADA</h2>
+              <button class="pong-button pong-button-primary" id="pong-resume" type="button">CONTINUAR</button>
+            </div>
+          </div>
+          <div class="pong-overlay" id="pong-winner" hidden>
+            <div class="pong-dialog">
+              <p class="eyebrow">FIM DE JOGO</p>
+              <h2 id="pong-winner-title">VITÓRIA!</h2>
+              <p id="pong-winner-message"></p>
+              <button class="pong-button pong-button-primary" id="pong-again" type="button">JOGAR NOVAMENTE</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="pong-controls">
+          <div class="mobile-player-controls iron-controls" aria-label="Controles do Homem de Ferro">
+            <span>HOMEM DE FERRO</span>
+            <button type="button" data-control="iron-up" aria-label="Homem de Ferro para cima">▲</button>
+            <button type="button" data-control="iron-down" aria-label="Homem de Ferro para baixo">▼</button>
+          </div>
+          <div class="pong-actions">
+            <button class="pong-button pong-button-secondary" id="pong-pause-button" type="button" disabled>PAUSAR</button>
+            <button class="pong-button pong-button-secondary" id="pong-reset" type="button">REINICIAR</button>
+          </div>
+          <div class="mobile-player-controls cap-controls" aria-label="Controles do Capitão América">
+            <span>CAPITÃO AMÉRICA</span>
+            <button type="button" data-control="cap-up" aria-label="Capitão América para cima">▲</button>
+            <button type="button" data-control="cap-down" aria-label="Capitão América para baixo">▼</button>
+          </div>
+        </div>
+        <p class="pong-desktop-help">JOGADOR 1 — W / S <span>•</span> JOGADOR 2 — ↑ / ↓ <span>•</span> PRIMEIRO A 10 PONTOS VENCE</p>
+      </main>
+    </div>
+  </section>
+
+  <section class="runner-screen" id="runner-screen" aria-labelledby="runner-title" aria-hidden="true" hidden>
+    <div class="runner-shell">
+      <header class="runner-header">
+        <a class="brand runner-brand" href="#" aria-label="Voltar ao MARVEL ARCADE">
+          <span class="brand-mark">MARVEL</span>
+          <span class="brand-subtitle">RUNNER</span>
+        </a>
+        <button class="runner-button runner-button-secondary" id="runner-back" type="button">← VOLTAR AO HUB</button>
+      </header>
+
+      <main class="runner-main">
+        <div class="runner-title-row">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> DESAFIO DE AÇÃO • NOVA YORK</p>
+            <h1 id="runner-title">SPIDER-MAN <span>RUNNER</span></h1>
+          </div>
+          <div class="runner-records" aria-live="polite">
+            <span>RECORDE <strong id="runner-record-difficulty">MÉDIO</strong></span>
+            <span>SEU MELHOR <b id="runner-best">0</b></span>
+          </div>
+        </div>
+
+        <section class="runner-arena" aria-label="Corrida pelos telhados de Nova York">
+          <div class="runner-scoreboard" aria-live="polite">
+            <div class="runner-score-item"><span>PONTOS</span><strong id="runner-score">0</strong></div>
+            <div class="runner-score-item runner-web-score"><span>TEIAS</span><strong id="runner-web-count">0</strong><i aria-hidden="true">✦</i></div>
+            <div class="runner-score-item"><span>VELOCIDADE</span><strong id="runner-speed">1.0×</strong></div>
+            <div class="runner-score-item runner-shooter-score"><span>LANÇADOR</span><strong id="runner-shooter-status">PRONTO</strong><span class="runner-cooldown-track" aria-hidden="true"><span id="runner-cooldown-bar"></span></span></div>
+            <div class="runner-score-item runner-double-jump-score"><span>2º PULO</span><strong id="runner-double-jump-status">PRONTO</strong><span class="runner-double-jump-track" aria-hidden="true"><span id="runner-double-jump-bar"></span></span></div>
+          </div>
+          <canvas id="runner-canvas" aria-label="Herói aracnídeo corre pelos telhados. Use Espaço ou seta para cima para pular; o segundo pulo recarrega em 2,4 segundos. Use seta para baixo ou S para deslizar, Q para balançar na teia e E, Shift ou clique para disparar."></canvas>
+          <div class="runner-overlay" id="runner-menu">
+            <div class="runner-dialog">
+              <p class="eyebrow">ESCOLHA A DIFICULDADE</p>
+              <h2>CORRA PELOS TELHADOS</h2>
+              <p>Use o pulo duplo para alcançar estruturas altas; a recarga dura 2,4 s. Deslize sob portais e balance na teia para ganhar impulso.</p>
+              <div class="runner-difficulty-options" role="group" aria-label="Dificuldade do Runner">
+                <button type="button" class="runner-difficulty is-selected" data-runner-difficulty="easy" aria-pressed="true">FÁCIL</button>
+                <button type="button" class="runner-difficulty" data-runner-difficulty="medium" aria-pressed="false">MÉDIO</button>
+                <button type="button" class="runner-difficulty" data-runner-difficulty="hard" aria-pressed="false">DIFÍCIL</button>
+              </div>
+              <p class="runner-key-help">PULAR 2×: <kbd>ESPAÇO</kbd>/<kbd>↑</kbd> • DESLIZAR: <kbd>S</kbd>/<kbd>↓</kbd><br>BALANÇAR: segure <kbd>Q</kbd> no ar; <kbd>A</kbd>/<kbd>D</kbd> impulsionam • DISPARAR: <kbd>E</kbd>/<kbd>SHIFT</kbd></p>
+              <button class="runner-button runner-button-primary" id="runner-start" type="button">INICIAR</button>
+            </div>
+          </div>
+          <div class="runner-overlay" id="runner-pause" hidden>
+            <div class="runner-dialog">
+              <p class="eyebrow">PAUSA NA MISSÃO</p>
+              <h2>CORRIDA PAUSADA</h2>
+              <button class="runner-button runner-button-primary" id="runner-resume" type="button">CONTINUAR</button>
+            </div>
+          </div>
+          <div class="runner-overlay" id="runner-game-over" hidden>
+            <div class="runner-dialog">
+              <p class="eyebrow">FIM DE CORRIDA</p>
+              <h2>GAME OVER</h2>
+              <p>Pontuação final: <strong id="runner-final-score">0</strong></p>
+              <p id="runner-record-message"></p>
+              <button class="runner-button runner-button-primary" id="runner-again" type="button">JOGAR NOVAMENTE</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="runner-controls">
+          <p class="runner-desktop-help">ESPAÇO / ↑ PULO DUPLO <span>•</span> S / ↓ ABAIXAR <span>•</span> SEGURE Q; A / D IMPULSIONAM O BALANÇO <span>•</span> E / SHIFT / CLIQUE DISPARAR</p>
+          <div class="runner-actions">
+            <button class="runner-button runner-button-secondary" id="runner-pause-button" type="button" disabled>PAUSAR</button>
+            <button class="runner-button runner-button-secondary" id="runner-reset" type="button">REINICIAR</button>
+          </div>
+          <button class="runner-button runner-jump-button" id="runner-jump" type="button" aria-label="Pular">▲ PULAR</button>
+          <button class="runner-button runner-slide-button" id="runner-slide" type="button" aria-label="Deslizar">▼ DESLIZAR</button>
+          <button class="runner-button runner-swing-button" id="runner-swing" type="button" aria-label="Segurar para balançar na teia">〰 BALANÇO</button>
+          <button class="runner-button runner-shoot-button" id="runner-shoot" type="button" aria-label="Disparar teia">✦ TEIA</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section class="thor-screen" id="thor-screen" aria-labelledby="thor-title" aria-hidden="true" hidden>
+    <div class="thor-shell">
+      <header class="thor-header">
+        <a class="brand thor-brand" href="#" aria-label="Voltar ao MARVEL ARCADE">
+          <span class="brand-mark">MARVEL</span>
+          <span class="brand-subtitle">COSMOS</span>
+        </a>
+        <button class="thor-button thor-button-secondary" id="thor-back" type="button">← VOLTAR AO HUB</button>
+      </header>
+
+      <main class="thor-main">
+        <div class="thor-title-row">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> BATALHA CÓSMICA • REINOS DISTANTES</p>
+            <h1 id="thor-title">THOR <span>SPACE BATTLE</span></h1>
+          </div>
+          <div class="thor-records" aria-live="polite">
+            <span>RECORDE <strong id="thor-record-difficulty">MÉDIO</strong></span>
+            <span>MELHOR PONTUAÇÃO <b id="thor-best">0</b></span>
+          </div>
+        </div>
+
+        <section class="thor-arena" aria-label="Arena da batalha cósmica">
+          <div class="thor-hud" aria-live="polite">
+            <div class="thor-hud-score">
+              <span>PONTUAÇÃO</span>
+              <strong id="thor-score">0</strong>
+              <small>RECORDE <b id="thor-hud-record">0</b></small>
+            </div>
+            <div class="thor-hud-progress">
+              <div><span>ONDA</span><strong id="thor-wave">1</strong></div>
+              <div class="thor-wave-progress">
+                <span>ELIMINADOS</span>
+                <strong id="thor-wave-progress-value">0/0</strong>
+                <div class="thor-wave-progress-track" aria-label="Progresso da onda"><span id="thor-wave-progress-fill"></span></div>
+              </div>
+            </div>
+            <div class="thor-hud-vital">
+              <div class="thor-health-title"><span>VITALIDADE</span><strong id="thor-health-value">5 / 5</strong></div>
+              <div class="thor-health-icons" id="thor-health-icons" aria-label="Vida restante"></div>
+              <div class="thor-health" aria-hidden="true">
+                <div class="thor-health-track" role="progressbar" aria-label="Vida de Thor" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5"><span id="thor-health-fill"></span></div>
+              </div>
+              <div class="thor-shield-status"><span>ESCUDO</span><b id="thor-shield-value">PRONTO</b></div>
+            </div>
+            <div class="thor-hud-power">
+              <div class="thor-fury-status">
+                <span>MJÖLNIR</span>
+                <b id="thor-fury-value">0%</b>
+                <div class="thor-special-track" role="progressbar" aria-label="Energia especial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+              </div>
+              <div class="thor-weapon-status"><span>ARMAMENTO</span><b id="thor-weapon-value">PADRÃO</b></div>
+              <div class="thor-combo-status"><span>COMBO</span><b id="thor-combo-value">X1</b></div>
+            </div>
+          </div>
+          <div class="thor-boss-health" id="thor-boss-health" hidden>
+            <div><span id="thor-boss-name">CHEFE</span><strong id="thor-boss-value">0 / 0</strong></div>
+            <div class="thor-boss-track" role="progressbar" aria-label="Vida do chefe" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1">
+              <span id="thor-boss-fill"></span>
+            </div>
+          </div>
+          <canvas id="thor-canvas" aria-label="Thor enfrenta inimigos cósmicos. Use WASD ou as setas para mover e Espaço para disparar."></canvas>
+
+          <div class="thor-transition" id="thor-transition" hidden aria-live="assertive">
+            <p id="thor-transition-kicker">WAVE COMPLETED</p>
+            <strong id="thor-transition-title">WAVE 05</strong>
+            <span id="thor-transition-detail">PREPARE FOR THE NEXT WAVE</span>
+          </div>
+
+          <div class="thor-overlay" id="thor-menu">
+            <div class="thor-dialog">
+              <p class="eyebrow">ESCOLHA A DIFICULDADE</p>
+              <h2>DEFENDA OS NOVE REINOS</h2>
+              <p>Mova-se em todas as direções, dispare energia e sobreviva às ondas e aos guardiões cósmicos.</p>
+              <div class="thor-difficulty-options" role="group" aria-label="Dificuldade da batalha">
+                <button type="button" class="thor-difficulty" data-thor-difficulty="easy" aria-pressed="false">FÁCIL</button>
+                <button type="button" class="thor-difficulty is-selected" data-thor-difficulty="medium" aria-pressed="true">MÉDIO</button>
+                <button type="button" class="thor-difficulty" data-thor-difficulty="hard" aria-pressed="false">DIFÍCIL</button>
+              </div>
+              <p class="thor-key-help">MOVER: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas<br>DISPARAR: <kbd>ESPAÇO</kbd></p>
+              <button class="thor-button thor-button-primary" id="thor-start" type="button">INICIAR BATALHA</button>
+            </div>
+          </div>
+          <div class="thor-overlay" id="thor-pause" hidden>
+            <div class="thor-dialog">
+              <p class="eyebrow">PAUSA CÓSMICA</p>
+              <h2>BATALHA PAUSADA</h2>
+              <button class="thor-button thor-button-primary" id="thor-resume" type="button">CONTINUAR</button>
+            </div>
+          </div>
+          <div class="thor-overlay" id="thor-game-over" hidden>
+            <div class="thor-dialog">
+              <p class="eyebrow">FIM DA JORNADA</p>
+              <h2>GAME OVER</h2>
+              <p>Pontuação final: <strong id="thor-final-score">0</strong></p>
+              <p id="thor-record-message"></p>
+              <button class="thor-button thor-button-primary" id="thor-again" type="button">JOGAR NOVAMENTE</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="thor-controls">
+          <p class="thor-desktop-help">W / A / S / D OU SETAS PARA MOVER <span>•</span> ESPAÇO PARA DISPARAR <span>•</span> E FÚRIA <span>•</span> Q ESCUDO</p>
+          <div class="thor-mobile-controls" aria-label="Controles móveis">
+            <div class="thor-direction-pad" role="group" aria-label="Mover Thor">
+              <button type="button" data-thor-control="up" aria-label="Mover para cima">▲</button>
+              <button type="button" data-thor-control="left" aria-label="Mover para a esquerda">◀</button>
+              <span aria-hidden="true">✦</span>
+              <button type="button" data-thor-control="right" aria-label="Mover para a direita">▶</button>
+              <button type="button" data-thor-control="down" aria-label="Mover para baixo">▼</button>
+            </div>
+            <div class="thor-power-buttons">
+              <button class="thor-button thor-fury-button" id="thor-fury-button" type="button" aria-label="Ativar Fúria de Thor">ϟ FÚRIA</button>
+              <button class="thor-button thor-shield-button" id="thor-shield-button" type="button" aria-label="Ativar Escudo de energia">⬡ ESCUDO</button>
+              <button class="thor-button thor-fire-button" id="thor-fire" type="button" aria-label="Disparar energia">⚡ DISPARAR</button>
+            </div>
+          </div>
+          <div class="thor-actions">
+            <button class="thor-button thor-button-secondary" id="thor-pause-button" type="button" disabled>PAUSAR</button>
+            <button class="thor-button thor-button-secondary" id="thor-reset" type="button">REINICIAR</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section class="memory-screen" id="memory-screen" aria-labelledby="memory-title" aria-hidden="true" hidden>
+    <div class="memory-shell">
+      <header class="memory-header">
+        <a class="brand memory-brand" href="#" aria-label="Voltar ao MARVEL ARCADE">
+          <span class="brand-mark">MARVEL</span>
+          <span class="brand-subtitle">MEMORY</span>
+        </a>
+        <button class="memory-button memory-button-quiet" id="memory-back" type="button">← VOLTAR AO HUB</button>
+      </header>
+
+      <main class="memory-main">
+        <div class="memory-title-row">
+          <div>
+            <p class="memory-eyebrow"><span aria-hidden="true">✦</span> DESAFIO DA MEMÓRIA</p>
+            <h1 id="memory-title">MARVEL <span>MEMORY</span></h1>
+          </div>
+          <p class="memory-title-note">Um universo original de heróis, mistérios e grandes descobertas.</p>
+        </div>
+
+        <section class="memory-play-area" aria-label="Jogo da memória">
+          <div class="memory-menu" id="memory-menu">
+            <div class="memory-menu-copy">
+              <p class="memory-kicker">TREINE SUA MEMÓRIA</p>
+              <h2>PRONTO PARA O DESAFIO?</h2>
+              <p>Vire duas cartas por vez, encontre todos os pares e descubra os personagens deste universo original.</p>
+            </div>
+
+            <div class="memory-difficulty-wrap">
+              <span class="memory-section-label">ESCOLHA A DIFICULDADE</span>
+              <div class="memory-difficulties" role="group" aria-label="Dificuldade">
+                <button class="memory-difficulty is-selected" type="button" data-memory-difficulty="easy" aria-pressed="true">
+                  <strong>FÁCIL</strong><span>6 pares</span>
+                </button>
+                <button class="memory-difficulty" type="button" data-memory-difficulty="medium" aria-pressed="false">
+                  <strong>MÉDIO</strong><span>10 pares</span>
+                </button>
+                <button class="memory-difficulty" type="button" data-memory-difficulty="hard" aria-pressed="false">
+                  <strong>DIFÍCIL</strong><span>15 pares</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="memory-records" aria-label="Recordes por dificuldade">
+              <div><span>FÁCIL</span><strong id="memory-record-easy">0</strong><small>pontos</small></div>
+              <div><span>MÉDIO</span><strong id="memory-record-medium">0</strong><small>pontos</small></div>
+              <div><span>DIFÍCIL</span><strong id="memory-record-hard">0</strong><small>pontos</small></div>
+            </div>
+            <button class="memory-button memory-button-primary" id="memory-start" type="button">JOGAR <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="memory-game" id="memory-game" hidden>
+            <div class="memory-hud" aria-live="polite">
+              <div class="memory-stat"><span>TEMPO</span><strong id="memory-time">00:00</strong></div>
+              <div class="memory-stat"><span>MOVIMENTOS</span><strong id="memory-moves">0</strong></div>
+              <div class="memory-stat"><span>PARES</span><strong id="memory-pairs">0 / 6</strong></div>
+              <div class="memory-progress" role="progressbar" aria-label="Progresso da partida" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                <span id="memory-progress-fill"></span>
+              </div>
+            </div>
+
+            <div class="memory-grid" id="memory-grid" role="group" aria-label="Cartas do jogo da memória"></div>
+            <div class="memory-game-actions">
+              <p>Vire duas cartas e encontre todos os pares.</p>
+              <div>
+                <button class="memory-button memory-button-secondary" id="memory-pause-button" type="button">PAUSAR</button>
+                <button class="memory-button memory-button-secondary" id="memory-reset" type="button">REINICIAR</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory-overlay" id="memory-pause" hidden>
+            <div class="memory-dialog" role="dialog" aria-modal="true" aria-labelledby="memory-pause-title">
+              <p class="memory-kicker">TEMPO SUSPENSO</p>
+              <h2 id="memory-pause-title">PARTIDA PAUSADA</h2>
+              <p>Seu progresso está guardado. Continue quando estiver pronto.</p>
+              <button class="memory-button memory-button-primary" id="memory-resume" type="button">CONTINUAR</button>
+            </div>
+          </div>
+
+          <div class="memory-overlay" id="memory-victory" hidden>
+            <div class="memory-dialog memory-victory-dialog" role="dialog" aria-modal="true" aria-labelledby="memory-victory-title">
+              <div class="memory-celebration" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div>
+              <p class="memory-kicker">MISSÃO CONCLUÍDA</p>
+              <h2 id="memory-victory-title">MISSION COMPLETED!</h2>
+              <p class="memory-rating" id="memory-rating">RANK A · EXCELENTE!</p>
+              <div class="memory-result-stats">
+                <div><span>TEMPO</span><strong id="memory-result-time">00:00</strong></div>
+                <div><span>MOVIMENTOS</span><strong id="memory-result-moves">0</strong></div>
+                <div><span>PONTUAÇÃO</span><strong id="memory-result-score">0</strong></div>
+                <div><span>RECORDE</span><strong id="memory-result-record">0</strong></div>
+              </div>
+              <div class="memory-victory-actions">
+                <button class="memory-button memory-button-primary" id="memory-again" type="button">JOGAR NOVAMENTE</button>
+                <button class="memory-button memory-button-secondary" id="memory-victory-back" type="button">VOLTAR AO HUB</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="memory-footer"><span>MARVEL MEMORY</span><span>PERSONAGENS E ARTES ORIGINAIS</span></footer>
+    </div>
+  </section>
+
+  <div class="toast" id="site-message" role="status" aria-live="polite"></div>
+</body>
+</html>
