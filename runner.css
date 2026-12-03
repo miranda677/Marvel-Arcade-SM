@@ -538,3 +538,39 @@
     transition-duration: 0.01ms;
   }
 }
+
+.runner-screen {
+  background:
+    radial-gradient(ellipse at 18% 55%, rgba(237, 29, 36, 0.12), transparent 34%),
+    radial-gradient(ellipse at 82% 45%, rgba(112, 215, 255, 0.12), transparent 36%),
+    #0b0d12;
+}
+
+.runner-title-row h1 span {
+  color: var(--tech-cyan);
+  text-shadow: 2px 2px 0 rgba(237, 29, 36, 0.66), 0 0 20px rgba(112, 215, 255, 0.15);
+}
+
+.runner-arena {
+  border-color: var(--edge-strong);
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(112, 215, 255, 0.075), transparent 54%),
+    linear-gradient(180deg, #101722, #0b0d12);
+  box-shadow: var(--shadow-panel), 0 0 24px rgba(112, 215, 255, 0.08);
+}
+
+.runner-scoreboard {
+  border-bottom-color: var(--edge-soft);
+  background: linear-gradient(90deg, rgba(112, 215, 255, 0.035), rgba(255, 255, 255, 0.02), rgba(237, 29, 36, 0.035));
+}
+
+.runner-button:focus-visible,
+.runner-difficulty:focus-visible {
+  --focus-color: var(--tech-cyan);
+  box-shadow: 0 0 0 5px rgba(112, 215, 255, 0.14);
+}
+
+.runner-dialog {
+  border-radius: 10px;
+  box-shadow: var(--shadow-panel), 0 0 24px rgba(112, 215, 255, 0.08);
+}

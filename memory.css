@@ -793,3 +793,18 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.memory-play-area {
+  box-shadow: var(--shadow-panel), inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.memory-title-row h1 span {
+  color: var(--cosmic-violet);
+}
+
+.memory-button:focus-visible,
+.memory-difficulty:focus-visible,
+.memory-card:focus-visible {
+  --focus-color: var(--memory-mint);
+  box-shadow: 0 0 0 5px rgba(126, 228, 208, 0.14);
+}

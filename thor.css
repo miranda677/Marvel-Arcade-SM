@@ -911,7 +911,7 @@
   }
 
   .thor-power-buttons {
-    width: calc(100% - 156px);
+    width: calc(100% - 124px);
     flex-wrap: wrap;
     justify-content: flex-end;
   }
@@ -926,49 +926,84 @@
     min-width: 0;
   }
 
-  .thor-direction-pad {
-    display: grid;
-    width: 144px;
-    grid-template-columns: repeat(3, 42px);
-    grid-template-rows: repeat(3, 38px);
-    justify-content: center;
-    gap: 4px;
-  }
-
-  .thor-direction-pad button {
-    border: 1px solid rgba(149, 169, 255, 0.58);
-    background: rgba(93, 110, 204, 0.22);
-    color: #e4e9ff;
-    cursor: pointer;
+  .thor-joystick {
+    position: relative;
+    display: block;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(151, 190, 255, 0.58);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(113, 197, 255, 0.14) 0 1px, transparent 2px 24px),
+      repeating-radial-gradient(circle, transparent 0 25px, rgba(160, 185, 255, 0.16) 26px 27px),
+      radial-gradient(circle at 35% 27%, #263c63, #111a31 72%);
+    box-shadow: inset 0 0 23px rgba(80, 148, 236, 0.24), 0 0 18px rgba(92, 161, 255, 0.16);
+    color: #dceeff;
+    cursor: grab;
     touch-action: none;
     user-select: none;
   }
 
-  .thor-direction-pad button:first-child {
-    grid-column: 2;
+  .thor-joystick::before {
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed rgba(174, 204, 255, 0.27);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
   }
 
-  .thor-direction-pad button:nth-child(2) {
-    grid-column: 1;
-    grid-row: 2;
+  .thor-joystick::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 76%;
+    background: linear-gradient(transparent, rgba(112, 215, 255, 0.25), transparent);
+    content: "";
+    pointer-events: none;
+    transform: translate(-50%, -50%);
   }
 
-  .thor-direction-pad span {
-    display: grid;
-    grid-column: 2;
-    grid-row: 2;
-    color: #ffd86c;
-    place-items: center;
+  .thor-joystick-thumb {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(215, 237, 255, 0.86);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 27%, #effaff, #65bdf4 38%, #40579f 100%);
+    box-shadow: 0 0 15px rgba(89, 190, 255, 0.58), inset 0 1px rgba(255, 255, 255, 0.62);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
   }
 
-  .thor-direction-pad button:nth-child(4) {
-    grid-column: 3;
-    grid-row: 2;
+  .thor-joystick-label {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    color: rgba(223, 236, 255, 0.72);
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    pointer-events: none;
   }
 
-  .thor-direction-pad button:nth-child(5) {
-    grid-column: 2;
-    grid-row: 3;
+  .thor-joystick[aria-pressed="true"] {
+    cursor: grabbing;
+    box-shadow: inset 0 0 27px rgba(80, 148, 236, 0.34), 0 0 24px rgba(92, 190, 255, 0.24);
+  }
+
+  .thor-joystick:focus-visible {
+    outline: 3px solid #70d7ff;
+    outline-offset: 3px;
   }
 
   .thor-fire-button {
@@ -999,4 +1034,28 @@
   .thor-boss-track span {
     transition-duration: 0.01ms;
   }
+}
+
+.thor-title-row h1 span {
+  color: #a4d5ff;
+  text-shadow: 2px 2px 0 rgba(155, 140, 255, 0.72), 0 0 20px rgba(120, 186, 255, 0.18);
+}
+
+.thor-arena {
+  border-color: rgba(164, 213, 255, 0.36);
+  box-shadow:
+    var(--shadow-panel),
+    0 0 32px rgba(120, 145, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.thor-button:focus-visible,
+.thor-difficulty:focus-visible {
+  --focus-color: #a4d5ff;
+  box-shadow: 0 0 0 5px rgba(164, 213, 255, 0.14);
+}
+
+.thor-dialog {
+  border-radius: 10px;
+  box-shadow: var(--shadow-panel), 0 0 28px rgba(120, 145, 255, 0.1);
 }

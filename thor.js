@@ -1,6 +1,8 @@
 const thorScreen = document.querySelector("#thor-screen");
 const thorCanvas = document.querySelector("#thor-canvas");
 const thorContext = thorCanvas.getContext("2d");
+const thorJoystick = document.querySelector("#thor-joystick");
+const thorJoystickThumb = thorJoystick.querySelector(".thor-joystick-thumb");
 const thorMenu = document.querySelector("#thor-menu");
 const thorPause = document.querySelector("#thor-pause");
 const thorGameOver = document.querySelector("#thor-game-over");
@@ -39,6 +41,8 @@ const thorDifficultySettings = {
 const thorRecordsKey = "marvelArcadeThorRecords";
 const thorKeys = new Set();
 const thorTouchControls = new Set();
+let thorJoystickInput = { x: 0, y: 0 };
+let thorJoystickPointerId = null;
 const thorEnemies = [];
 const thorFriendlyBolts = [];
 const thorEnemyBolts = [];
@@ -320,6 +324,7 @@ function resetThor(startImmediately) {
   thorState = startImmediately ? "playing" : "menu";
   thorKeys.clear();
   thorTouchControls.clear();
+  resetThorJoystick();
   thorBannerText = startImmediately ? `ONDA ${thorWave}` : "";
   thorBannerTimer = startImmediately ? 1.7 : 0;
   const pauseButton = document.querySelector("#thor-pause-button");
@@ -1334,15 +1339,16 @@ function updateThor(delta) {
   thorBannerTimer = Math.max(0, thorBannerTimer - delta);
   thorStarOffset += delta;
 
-  let moveX = 0;
-  let moveY = 0;
-  if (thorKeys.has("a") || thorKeys.has("arrowleft") || thorTouchControls.has("left")) moveX -= 1;
-  if (thorKeys.has("d") || thorKeys.has("arrowright") || thorTouchControls.has("right")) moveX += 1;
-  if (thorKeys.has("w") || thorKeys.has("arrowup") || thorTouchControls.has("up")) moveY -= 1;
-  if (thorKeys.has("s") || thorKeys.has("arrowdown") || thorTouchControls.has("down")) moveY += 1;
-  if (moveX && moveY) {
-    moveX *= Math.SQRT1_2;
-    moveY *= Math.SQRT1_2;
+  let moveX = (thorKeys.has("a") || thorKeys.has("arrowleft") ? -1 : 0)
+    + (thorKeys.has("d") || thorKeys.has("arrowright") ? 1 : 0)
+    + thorJoystickInput.x;
+  let moveY = (thorKeys.has("w") || thorKeys.has("arrowup") ? -1 : 0)
+    + (thorKeys.has("s") || thorKeys.has("arrowdown") ? 1 : 0)
+    + thorJoystickInput.y;
+  const movementMagnitude = Math.hypot(moveX, moveY);
+  if (movementMagnitude > 1) {
+    moveX /= movementMagnitude;
+    moveY /= movementMagnitude;
   }
   thorPlayer.tilt += ((moveY * 0.18) - thorPlayer.tilt) * Math.min(1, delta * 9);
   thorPlayer.x += moveX * settings.playerSpeed * delta;
@@ -1539,7 +1545,9 @@ function drawThorShip() {
     thorContext.restore();
   }
 
-  const movementPulse = thorKeys.size || thorTouchControls.size ? 1 : 0.35;
+  const movementPulse = thorKeys.size || thorTouchControls.size || Math.hypot(thorJoystickInput.x, thorJoystickInput.y) > 0
+    ? 1
+    : 0.35;
   const flameLength = 12 + Math.sin(thorPlayer.phase * 3.2) * 4 + movementPulse * 5;
   thorContext.save();
   thorContext.globalCompositeOperation = "lighter";
@@ -2269,7 +2277,61 @@ function thorFrame(timestamp) {
 function clearThorControls() {
   thorKeys.clear();
   thorTouchControls.clear();
+  resetThorJoystick();
 }
+
+function resetThorJoystick() {
+  thorJoystickInput = { x: 0, y: 0 };
+  thorJoystickPointerId = null;
+  thorJoystickThumb.style.transform = "translate(-50%, -50%)";
+  thorJoystick.setAttribute("aria-pressed", "false");
+}
+
+function updateThorJoystick(event) {
+  const bounds = thorJoystick.getBoundingClientRect();
+  const maxRadius = (Math.min(bounds.width, bounds.height) - thorJoystickThumb.offsetWidth) / 2 - 4;
+  const offsetX = event.clientX - (bounds.left + bounds.width / 2);
+  const offsetY = event.clientY - (bounds.top + bounds.height / 2);
+  const distance = Math.hypot(offsetX, offsetY);
+
+  if (maxRadius <= 0) return;
+
+  const clampedDistance = Math.min(distance, maxRadius);
+  const thumbX = distance > 0 ? (offsetX / distance) * clampedDistance : 0;
+  const thumbY = distance > 0 ? (offsetY / distance) * clampedDistance : 0;
+  const normalizedDistance = clampedDistance / maxRadius;
+  const deadZone = 0.14;
+  const strength = normalizedDistance <= deadZone
+    ? 0
+    : (normalizedDistance - deadZone) / (1 - deadZone);
+
+  thorJoystickInput = distance > 0
+    ? { x: (offsetX / distance) * strength, y: (offsetY / distance) * strength }
+    : { x: 0, y: 0 };
+  thorJoystickThumb.style.transform =
+    `translate(-50%, -50%) translate(${thumbX}px, ${thumbY}px)`;
+}
+
+thorJoystick.addEventListener("pointerdown", (event) => {
+  if (thorScreen.hidden || thorState !== "playing") return;
+  event.preventDefault();
+  thorJoystickPointerId = event.pointerId;
+  thorJoystick.setAttribute("aria-pressed", "true");
+  thorJoystick.setPointerCapture(event.pointerId);
+  updateThorJoystick(event);
+});
+
+thorJoystick.addEventListener("pointermove", (event) => {
+  if (event.pointerId === thorJoystickPointerId) updateThorJoystick(event);
+});
+
+const releaseThorJoystick = (event) => {
+  if (event.pointerId === thorJoystickPointerId) resetThorJoystick();
+};
+
+thorJoystick.addEventListener("pointerup", releaseThorJoystick);
+thorJoystick.addEventListener("pointercancel", releaseThorJoystick);
+thorJoystick.addEventListener("lostpointercapture", releaseThorJoystick);
 
 function setThorState(state) {
   thorState = state;
@@ -2324,19 +2386,6 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("keyup", (event) => {
   thorKeys.delete(event.key.toLowerCase());
-});
-
-document.querySelectorAll("[data-thor-control]").forEach((button) => {
-  const control = button.dataset.thorControl;
-  button.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    thorTouchControls.add(control);
-    button.setPointerCapture(event.pointerId);
-  });
-  const release = () => thorTouchControls.delete(control);
-  button.addEventListener("pointerup", release);
-  button.addEventListener("pointercancel", release);
-  button.addEventListener("lostpointercapture", release);
 });
 
 document.querySelector("#thor-fire").addEventListener("pointerdown", (event) => {

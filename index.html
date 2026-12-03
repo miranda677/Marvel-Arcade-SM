@@ -140,8 +140,11 @@
           <h2 id="scores-title">QUADRO DE RECORDES</h2>
           <p>Confira o Top 5 de cada jogo do MARVEL ARCADE.</p>
         </div>
-        <button class="scores-button" type="button">VER RECORDES <span aria-hidden="true">↗</span></button>
-        <div class="highscore-board">
+        <button class="scores-button" type="button" aria-expanded="false" aria-controls="highscore-board">
+          <span class="scores-button-label">VER RECORDES</span>
+          <span class="scores-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="highscore-board" id="highscore-board" hidden>
           <h3 id="highscore-game-title">MARVEL PONG · TOP 5</h3>
           <div class="highscore-game-tabs" role="tablist" aria-label="Recordes por jogo">
             <button type="button" class="highscore-game-tab is-selected" data-highscore-game="pong" role="tab" aria-selected="true">PONG</button>
@@ -385,7 +388,7 @@
               <span id="thor-boss-fill"></span>
             </div>
           </div>
-          <canvas id="thor-canvas" aria-label="Thor enfrenta inimigos cósmicos. Use WASD ou as setas para mover e Espaço para disparar."></canvas>
+          <canvas id="thor-canvas" aria-label="Thor enfrenta inimigos cósmicos. Use WASD ou as setas no teclado para mover; no celular, arraste o joystick virtual. Pressione Espaço para disparar."></canvas>
 
           <div class="thor-transition" id="thor-transition" hidden aria-live="assertive">
             <p id="thor-transition-kicker">WAVE COMPLETED</p>
@@ -428,13 +431,11 @@
         <div class="thor-controls">
           <p class="thor-desktop-help">W / A / S / D OU SETAS PARA MOVER <span>•</span> ESPAÇO PARA DISPARAR <span>•</span> E FÚRIA <span>•</span> Q ESCUDO</p>
           <div class="thor-mobile-controls" aria-label="Controles móveis">
-            <div class="thor-direction-pad" role="group" aria-label="Mover Thor">
-              <button type="button" data-thor-control="up" aria-label="Mover para cima">▲</button>
-              <button type="button" data-thor-control="left" aria-label="Mover para a esquerda">◀</button>
-              <span aria-hidden="true">✦</span>
-              <button type="button" data-thor-control="right" aria-label="Mover para a direita">▶</button>
-              <button type="button" data-thor-control="down" aria-label="Mover para baixo">▼</button>
-            </div>
+            <button class="thor-joystick" id="thor-joystick" type="button"
+              aria-label="Joystick virtual: arraste para mover Thor" aria-pressed="false">
+              <span class="thor-joystick-thumb" aria-hidden="true"></span>
+              <span class="thor-joystick-label" aria-hidden="true">MOVER</span>
+            </button>
             <div class="thor-power-buttons">
               <button class="thor-button thor-fury-button" id="thor-fury-button" type="button" aria-label="Ativar Fúria de Thor">ϟ FÚRIA</button>
               <button class="thor-button thor-shield-button" id="thor-shield-button" type="button" aria-label="Ativar Escudo de energia">⬡ ESCUDO</button>

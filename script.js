@@ -62,6 +62,8 @@ const recordsKey = "marvelArcadePongRecords";
 const highScoresKey = "marvel_arcade_highscores";
 const highScoreGameButtons = document.querySelectorAll("[data-highscore-game]");
 const highScoreList = document.querySelector("#highscore-list");
+const highScoreBoard = document.querySelector("#highscore-board");
+const scoresButtonLabel = scoresButton.querySelector(".scores-button-label");
 const highScoreEntry = document.querySelector("#highscore-entry");
 const highScoreEntryForm = document.querySelector("#highscore-entry-form");
 const highScoreNameInput = document.querySelector("#highscore-player-name");
@@ -184,16 +186,7 @@ function readHighScores() {
   return records;
 }
 
-function renderHighScores() {
-  const records = readHighScores()[selectedHighScoreGame];
-  document.querySelector("#highscore-game-title").textContent =
-    `${HIGH_SCORE_GAMES[selectedHighScoreGame]} · TOP 5`;
-  highScoreGameButtons.forEach((button) => {
-    const selected = button.dataset.highscoreGame === selectedHighScoreGame;
-    button.classList.toggle("is-selected", selected);
-    button.setAttribute("aria-selected", String(selected));
-  });
-
+function renderHighScoreRows(records) {
   highScoreList.textContent = "";
   if (!records.length) {
     const emptyItem = document.createElement("li");
@@ -229,6 +222,19 @@ function renderHighScores() {
     row.append(rank, player, score);
     highScoreList.append(row);
   });
+}
+
+function renderHighScores() {
+  const game = selectedHighScoreGame;
+  document.querySelector("#highscore-game-title").textContent =
+    `${HIGH_SCORE_GAMES[game]} · TOP 5`;
+  highScoreGameButtons.forEach((button) => {
+    const selected = button.dataset.highscoreGame === game;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-selected", String(selected));
+  });
+
+  renderHighScoreRows(readHighScores()[game]);
 }
 
 function submitHighScore(game, score, difficulty, mode = "") {
@@ -706,11 +712,14 @@ function bounceFromPaddle(paddleY, color, direction) {
 function drawPaddle(x, y, color) {
   context.save();
   context.shadowColor = color;
-  context.shadowBlur = 18;
+  context.shadowBlur = 14;
   context.fillStyle = color;
   context.beginPath();
   context.roundRect(x, y, paddleWidth, paddleHeight, 5);
   context.fill();
+  context.strokeStyle = "rgba(255, 255, 255, 0.28)";
+  context.lineWidth = 1;
+  context.stroke();
   context.restore();
 }
 
@@ -735,12 +744,18 @@ function drawGame() {
   }
 
   context.save();
-  context.setLineDash([9, 12]);
-  context.strokeStyle = "rgba(255, 255, 255, 0.22)";
-  context.lineWidth = 2;
+  context.setLineDash([7, 11]);
+  context.strokeStyle = "rgba(255, 213, 42, 0.2)";
+  context.lineWidth = 1.5;
   context.beginPath();
   context.moveTo(canvasWidth / 2, 0);
   context.lineTo(canvasWidth / 2, canvasHeight);
+  context.stroke();
+  context.setLineDash([]);
+  context.strokeStyle = "rgba(255, 213, 42, 0.1)";
+  context.lineWidth = 1;
+  context.beginPath();
+  context.arc(canvasWidth / 2, canvasHeight / 2, Math.min(34, canvasHeight * 0.1), 0, Math.PI * 2);
   context.stroke();
   context.restore();
 
@@ -800,7 +815,7 @@ function drawGame() {
     context.globalAlpha = 0.45 + 0.55 * clamp(pointTransitionElapsed / 0.5, 0, 1);
   }
   context.shadowColor = "#ffd52a";
-  context.shadowBlur = 15 + rallyGlow * 15;
+  context.shadowBlur = 14 + rallyGlow * 13;
   const orb = context.createRadialGradient(ballX - 3, ballY - 3, 1, ballX, ballY, 10 * pulse);
   orb.addColorStop(0, "#fffde6");
   orb.addColorStop(0.35, "#ffd52a");
@@ -838,8 +853,15 @@ playButtons.forEach((button) => {
 });
 
 scoresButton.addEventListener("click", () => {
-  renderHighScores();
-  highScoreList.scrollIntoView({ behavior: "smooth", block: "center" });
+  const shouldExpand = highScoreBoard.hidden;
+  highScoreBoard.hidden = !shouldExpand;
+  scoresButton.setAttribute("aria-expanded", String(shouldExpand));
+  scoresButtonLabel.textContent = shouldExpand ? "OCULTAR RECORDES" : "VER RECORDES";
+
+  if (shouldExpand) {
+    renderHighScores();
+    highScoreBoard.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 });
 
 difficultyButtons.forEach((button) => {

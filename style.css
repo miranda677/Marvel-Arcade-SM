@@ -1,15 +1,28 @@
 /* Paleta, tipografia e medidas usadas em toda a interface. */
 :root {
   color-scheme: dark;
-  --red: #ed1d24;
+  --hero-red: #ed1d24;
+  --hero-gold: #ffd52a;
+  --tech-cyan: #70d7ff;
+  --cosmic-violet: #9b8cff;
+  --memory-mint: #7ee4d0;
+  --surface-0: #0b0d12;
+  --surface-1: #151821;
+  --surface-2: #1d212b;
+  --edge-soft: rgba(219, 228, 255, 0.14);
+  --edge-strong: rgba(219, 228, 255, 0.25);
+  --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.42);
+  --display-font: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+  --body-font: Arial, Helvetica, sans-serif;
+  --red: var(--hero-red);
   --red-dark: #b90f18;
-  --yellow: #ffd52a;
-  --ink: #111111;
-  --panel: #1b1b1d;
+  --yellow: var(--hero-gold);
+  --ink: var(--surface-0);
+  --panel: var(--surface-1);
   --white: #f7f5f0;
   --muted: #aaa7a1;
-  --line: rgba(255, 255, 255, 0.13);
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+  --line: var(--edge-soft);
+  font-family: var(--display-font);
 }
 
 * {
@@ -21,13 +34,15 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   color: var(--white);
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(237, 29, 36, 0.15), transparent 48%),
+    radial-gradient(ellipse at 13% -12%, rgba(237, 29, 36, 0.14), transparent 42%),
+    radial-gradient(ellipse at 92% 18%, rgba(112, 215, 255, 0.07), transparent 35%),
     var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--body-font);
+  text-rendering: optimizeLegibility;
 }
 
 body::before {
@@ -46,6 +61,10 @@ a {
   font: inherit;
 }
 
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -53,8 +72,9 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-color, var(--yellow));
   outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgba(255, 213, 42, 0.13);
 }
 
 .page-shell {
@@ -174,6 +194,7 @@ h1 {
   font-size: clamp(48px, 8vw, 82px);
   letter-spacing: -1px;
   line-height: 0.95;
+  text-wrap: balance;
 }
 
 h1 span {
@@ -287,17 +308,18 @@ h1 span {
 
 .game-card {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(160deg, #242426, #171719 68%);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  border: 1px solid var(--edge-soft);
+  border-radius: 8px;
+  background: linear-gradient(155deg, var(--surface-2), var(--surface-1) 72%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .game-card:hover {
   z-index: 1;
-  border-color: var(--red);
-  box-shadow: 0 12px 30px rgba(237, 29, 36, 0.2);
-  transform: translateY(-6px);
+  border-color: rgba(255, 213, 42, 0.54);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), 0 0 22px rgba(237, 29, 36, 0.11);
+  transform: translateY(-4px);
 }
 
 .card-topline {
@@ -620,7 +642,7 @@ h1 span {
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   font-size: 12px;
   letter-spacing: 1.2px;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition: background 160ms ease, color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
 }
 
 .play-button {
@@ -631,12 +653,36 @@ h1 span {
 .scores-button:hover {
   background: var(--yellow);
   color: var(--ink);
-  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(255, 213, 42, 0.2);
+  transform: translateY(-1px);
+}
+
+.play-button:active,
+.scores-button:active {
+  box-shadow: none;
+  transform: translateY(1px) scale(0.99);
 }
 
 .play-button span,
-.scores-button span {
+.scores-toggle-icon {
   font-size: 17px;
+}
+
+.scores-button-label {
+  font-size: inherit;
+}
+
+.scores-toggle-icon {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 180ms ease;
+}
+
+.scores-button[aria-expanded="true"] .scores-toggle-icon {
+  transform: rotate(225deg) translateY(-2px);
 }
 
 .scores-panel {
@@ -679,6 +725,10 @@ h1 span {
   flex: 1 0 100%;
   padding-top: 17px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.highscore-board[hidden] {
+  display: none;
 }
 
 .highscore-board h3 {
@@ -1401,7 +1451,7 @@ h1 span {
   }
 
   .scores-button {
-    width: 100%;
+    width: calc(100% - 57px);
     margin-left: 57px;
   }
 
@@ -1518,4 +1568,271 @@ h1 span {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+.scores-panel,
+.highscore-list,
+.pong-records {
+  border-color: var(--edge-soft);
+  background-color: rgba(21, 24, 33, 0.9);
+}
+
+.highscore-entry-dialog {
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--surface-2), var(--surface-1));
+  box-shadow: var(--shadow-panel), 0 0 28px rgba(255, 213, 42, 0.06);
+}
+
+.highscore-entry-dialog input {
+  border-radius: 5px;
+  background: var(--surface-0);
+}
+
+.pong-screen {
+  background:
+    radial-gradient(ellipse at 18% 48%, rgba(237, 29, 36, 0.12), transparent 35%),
+    radial-gradient(ellipse at 82% 48%, rgba(77, 167, 245, 0.12), transparent 35%),
+    var(--surface-0);
+}
+
+.pong-arena {
+  border-color: var(--edge-strong);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 213, 42, 0.055), transparent 28%),
+    linear-gradient(90deg, rgba(237, 29, 36, 0.055), transparent 38%, transparent 62%, rgba(77, 167, 245, 0.065)),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, 0.012) 40px),
+    #090a0d;
+  box-shadow: var(--shadow-panel), 0 0 26px rgba(237, 29, 36, 0.07);
+}
+
+.pong-scoreboard {
+  border-bottom-color: var(--edge-soft);
+  background: linear-gradient(90deg, rgba(237, 29, 36, 0.035), rgba(255, 255, 255, 0.025) 50%, rgba(77, 167, 245, 0.035));
+}
+
+.pong-records,
+.runner-records,
+.thor-records {
+  border-radius: 6px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.highscore-score,
+.pong-records b,
+.pong-player strong,
+.runner-records b,
+.runner-score-item strong,
+.thor-records b,
+.thor-hud-score strong,
+.thor-hud-progress > div:first-child strong,
+.memory-records strong,
+.memory-stat strong,
+.memory-result-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.play-button:active,
+.scores-button:active,
+.pong-button:active:not(:disabled),
+.game-mode-button:active,
+.highscore-game-tab:active,
+.runner-button:active:not(:disabled),
+.runner-difficulty:active,
+.thor-button:active:not(:disabled),
+.thor-difficulty:active,
+.memory-button:active:not(:disabled),
+.memory-difficulty:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.game-art {
+  isolation: isolate;
+}
+
+.game-art::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.075), transparent 30%),
+    linear-gradient(0deg, rgba(4, 6, 12, 0.26), transparent 55%);
+  content: "";
+  pointer-events: none;
+}
+
+.game-art > * {
+  z-index: 1;
+}
+
+.art-pong {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 213, 42, 0.12), transparent 24%),
+    radial-gradient(ellipse at 50% 112%, #5b1722, #171a24 73%);
+}
+
+.art-pong::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 82px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 213, 42, 0.2);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(255, 213, 42, 0.06), inset 0 0 18px rgba(255, 213, 42, 0.04);
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.pong-line {
+  border-left-color: rgba(255, 213, 42, 0.3);
+}
+
+.pong-ball,
+.pong-paddle {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.pong-paddle {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.22);
+}
+
+.paddle-right {
+  background: var(--tech-cyan);
+  box-shadow: 0 0 14px rgba(112, 215, 255, 0.72);
+}
+
+.game-card:hover .pong-ball {
+  box-shadow: 0 0 18px var(--yellow);
+  transform: translate(22px, -5px) scale(1.12);
+}
+
+.game-card:hover .pong-paddle {
+  transform: translateY(-3px);
+}
+
+.art-runner {
+  background:
+    radial-gradient(ellipse at 52% 47%, rgba(237, 29, 36, 0.22), transparent 22%),
+    radial-gradient(ellipse at 50% 100%, rgba(112, 215, 255, 0.13), transparent 48%),
+    linear-gradient(180deg, #17304a 0%, #111c2c 68%, #201923 100%);
+}
+
+.city-building {
+  border-color: rgba(112, 215, 255, 0.36);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, rgba(112, 215, 255, 0.18) 12px 14px),
+    repeating-linear-gradient(0deg, transparent 0 10px, rgba(255, 213, 42, 0.38) 10px 12px),
+    linear-gradient(90deg, #172033, #292338);
+  box-shadow: inset 0 0 15px rgba(112, 215, 255, 0.08), 0 0 15px rgba(112, 215, 255, 0.08);
+  transition: transform 220ms ease;
+}
+
+.runner-emblem {
+  background: radial-gradient(circle at 35% 25%, #ff7477, var(--red) 62%);
+  box-shadow: 0 0 22px rgba(237, 29, 36, 0.72), 0 0 40px rgba(112, 215, 255, 0.16);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.web-line {
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.36);
+  transition: opacity 220ms ease;
+}
+
+.city-ground {
+  height: 5px;
+  background: linear-gradient(90deg, var(--hero-gold), var(--hero-red), var(--tech-cyan));
+  box-shadow: 0 0 13px rgba(112, 215, 255, 0.44);
+}
+
+.game-card:hover .city-building {
+  transform: translateY(-3px);
+}
+
+.game-card:hover .runner-emblem {
+  box-shadow: 0 0 26px rgba(237, 29, 36, 0.82), 0 0 42px rgba(112, 215, 255, 0.24);
+  transform: translate(4px, -6px) rotate(7deg);
+}
+
+.game-card:hover .web-line {
+  opacity: 1;
+}
+
+.art-space {
+  background:
+    radial-gradient(ellipse at 73% 76%, rgba(255, 135, 75, 0.22), transparent 24%),
+    radial-gradient(ellipse at 27% 28%, rgba(112, 215, 255, 0.16), transparent 30%),
+    radial-gradient(ellipse at 73% 65%, #292366, #111522 72%);
+}
+
+.planet {
+  border-color: rgba(255, 213, 42, 0.8);
+  background: repeating-linear-gradient(160deg, #ffae57 0 8px, #d74f42 9px 16px);
+  box-shadow: 0 0 32px rgba(237, 111, 54, 0.56), inset -10px -8px 18px rgba(66, 24, 76, 0.28);
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.planet::before {
+  position: absolute;
+  z-index: 1;
+  inset: 34px -18px;
+  border: 2px solid rgba(164, 213, 255, 0.62);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.spaceship {
+  color: #b8e4ff;
+  filter: drop-shadow(0 0 8px rgba(112, 215, 255, 0.84));
+  transition: transform 240ms ease, filter 240ms ease;
+}
+
+.cosmic-ray {
+  background: var(--tech-cyan);
+  box-shadow: 0 0 9px var(--tech-cyan);
+}
+
+.game-card:hover .planet {
+  box-shadow: 0 0 38px rgba(237, 111, 54, 0.7), inset -10px -8px 18px rgba(66, 24, 76, 0.28);
+  transform: scale(1.045);
+}
+
+.game-card:hover .spaceship {
+  filter: drop-shadow(0 0 12px rgba(112, 215, 255, 0.95));
+  transform: translateY(-5px) rotate(45deg);
+}
+
+.art-memory {
+  background:
+    radial-gradient(ellipse at 50% 16%, rgba(155, 140, 255, 0.24), transparent 38%),
+    radial-gradient(ellipse at 50% 110%, rgba(126, 228, 208, 0.14), transparent 46%),
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(255, 255, 255, 0.018) 23px 24px),
+    #141522;
+}
+
+.memory-tile {
+  border-color: rgba(219, 228, 255, 0.3);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #39364e, #1a1b2a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.tile-three,
+.tile-five {
+  border-color: rgba(126, 228, 208, 0.58);
+  color: var(--memory-mint);
+}
+
+.tile-six {
+  border-color: rgba(255, 213, 42, 0.62);
+  background: linear-gradient(145deg, #786633, #3c3323);
+  color: #fff3bd;
+}
+
+.game-card:hover .memory-tile {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34), 0 0 12px rgba(155, 140, 255, 0.13);
+  transform: translateY(-3px) rotateY(7deg);
 }
