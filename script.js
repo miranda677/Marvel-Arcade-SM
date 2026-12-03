@@ -21,6 +21,8 @@ const menuOverlay = document.querySelector("#pong-menu");
 const pauseOverlay = document.querySelector("#pong-pause");
 const winnerOverlay = document.querySelector("#pong-winner");
 const difficultyButtons = document.querySelectorAll(".difficulty-button");
+const gameModeButtons = document.querySelectorAll(".game-mode-button");
+const capControls = document.querySelector("#cap-controls");
 const scoreElements = {
   iron: document.querySelector("#iron-score"),
   cap: document.querySelector("#cap-score")
@@ -35,13 +37,47 @@ const difficultySettings = {
   medium: { ballSpeed: 410, paddleSpeed: 510, paddleRatio: 0.19 },
   hard: { ballSpeed: 540, paddleSpeed: 640, paddleRatio: 0.145 }
 };
+const HIGH_SCORE_GAMES = {
+  pong: "MARVEL PONG",
+  runner: "SPIDER-MAN RUNNER",
+  thor: "THOR SPACE BATTLE",
+  memory: "MARVEL MEMORY"
+};
+const HIGH_SCORE_DIFFICULTIES = {
+  easy: "FÁCIL",
+  medium: "MÉDIO",
+  hard: "DIFÍCIL"
+};
+const AI_DIFFICULTIES = {
+  recruta: { maxSpeed: 220, deadZone: 16, returnSpeedMultiplier: 0.65 },
+  vingador: { maxSpeed: 360, deadZone: 10, returnSpeedMultiplier: 0.75 },
+  thanos: { maxSpeed: 510, deadZone: 6, returnSpeedMultiplier: 0.85 }
+};
+const aiDifficultyByGameDifficulty = {
+  easy: "recruta",
+  medium: "vingador",
+  hard: "thanos"
+};
 const recordsKey = "marvelArcadePongRecords";
+const highScoresKey = "marvel_arcade_highscores";
+const highScoreGameButtons = document.querySelectorAll("[data-highscore-game]");
+const highScoreList = document.querySelector("#highscore-list");
+const highScoreEntry = document.querySelector("#highscore-entry");
+const highScoreEntryForm = document.querySelector("#highscore-entry-form");
+const highScoreNameInput = document.querySelector("#highscore-player-name");
+const highScoreEntryError = document.querySelector("#highscore-entry-error");
+const highScoreEntrySummary = document.querySelector("#highscore-entry-summary");
+const highScoreFirstBadge = document.querySelector("#highscore-first-badge");
 const keysDown = new Set();
 const touchControls = new Map();
 const particles = [];
 const pongPointTransitionDuration = 1.1;
 
 let selectedDifficulty = "medium";
+let currentDifficulty = "vingador";
+let gameMode = "cpu";
+let selectedHighScoreGame = "pong";
+let pendingHighScore = null;
 let gameState = "menu";
 let frameId = 0;
 let lastFrameTime = 0;
@@ -67,6 +103,203 @@ let pointScorer = "";
 let scoreFlashTimer = 0;
 let scoreFlashColor = "#fff";
 let recordsWarningShown = false;
+let highScoreWarningShown = false;
+
+function emptyHighScores() {
+  return Object.keys(HIGH_SCORE_GAMES).reduce((records, game) => {
+    records[game] = [];
+    return records;
+  }, {});
+}
+
+function compareHighScores(first, second) {
+  return second.score - first.score || Date.parse(second.date) - Date.parse(first.date);
+}
+
+function readHighScores() {
+  let saved;
+  try {
+    saved = window.localStorage.getItem(highScoresKey);
+  } catch (error) {
+    if (!highScoreWarningShown) {
+      showMessage("Não foi possível acessar o quadro de recordes neste navegador.");
+      highScoreWarningShown = true;
+    }
+    return emptyHighScores();
+  }
+
+  if (!saved) return emptyHighScores();
+
+  let parsed;
+  try {
+    parsed = JSON.parse(saved);
+  } catch (error) {
+    if (!highScoreWarningShown) {
+      showMessage("Os recordes salvos estão inválidos; um quadro novo será iniciado.");
+      highScoreWarningShown = true;
+    }
+    return emptyHighScores();
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    if (!highScoreWarningShown) {
+      showMessage("Os recordes salvos estão inválidos; um quadro novo será iniciado.");
+      highScoreWarningShown = true;
+    }
+    return emptyHighScores();
+  }
+
+  const records = emptyHighScores();
+  let invalidEntry = false;
+  Object.keys(HIGH_SCORE_GAMES).forEach((game) => {
+    if (parsed[game] !== undefined && !Array.isArray(parsed[game])) {
+      invalidEntry = true;
+    }
+    const entries = Array.isArray(parsed[game]) ? parsed[game] : [];
+    records[game] = entries.filter((entry) => {
+      const valid = entry &&
+        typeof entry.name === "string" &&
+        entry.name.trim().length > 0 &&
+        Number.isSafeInteger(entry.score) &&
+        entry.score >= 0 &&
+        typeof entry.difficulty === "string" &&
+        typeof entry.date === "string" &&
+        !Number.isNaN(Date.parse(entry.date)) &&
+        (entry.mode === undefined || typeof entry.mode === "string");
+      if (!valid) invalidEntry = true;
+      return valid;
+    }).map((entry) => ({
+      name: entry.name.trim().slice(0, 12),
+      score: entry.score,
+      difficulty: entry.difficulty,
+      mode: entry.mode || "",
+      date: entry.date
+    })).sort(compareHighScores).slice(0, 5);
+  });
+
+  if (invalidEntry && !highScoreWarningShown) {
+    showMessage("Alguns recordes inválidos foram ignorados.");
+    highScoreWarningShown = true;
+  }
+  return records;
+}
+
+function renderHighScores() {
+  const records = readHighScores()[selectedHighScoreGame];
+  document.querySelector("#highscore-game-title").textContent =
+    `${HIGH_SCORE_GAMES[selectedHighScoreGame]} · TOP 5`;
+  highScoreGameButtons.forEach((button) => {
+    const selected = button.dataset.highscoreGame === selectedHighScoreGame;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-selected", String(selected));
+  });
+
+  highScoreList.textContent = "";
+  if (!records.length) {
+    const emptyItem = document.createElement("li");
+    emptyItem.className = "highscore-empty";
+    emptyItem.textContent = "Ainda não há recordes salvos neste jogo.";
+    highScoreList.append(emptyItem);
+    return;
+  }
+
+  records.forEach((record, index) => {
+    const row = document.createElement("li");
+    row.className = `highscore-row${index === 0 ? " is-first" : ""}`;
+
+    const rank = document.createElement("span");
+    rank.className = "highscore-rank";
+    rank.textContent = `#${index + 1}`;
+
+    const player = document.createElement("span");
+    player.className = "highscore-player";
+    const name = document.createElement("strong");
+    name.textContent = record.name;
+    const details = document.createElement("small");
+    const difficulty = HIGH_SCORE_DIFFICULTIES[record.difficulty] || record.difficulty.toUpperCase();
+    const mode = record.mode === "cpu" ? "CPU" : record.mode === "two-player" ? "2 JOGADORES" : "";
+    const date = new Date(record.date).toLocaleDateString("pt-BR");
+    details.textContent = [difficulty, mode, date].filter(Boolean).join(" · ");
+    player.append(name, details);
+
+    const score = document.createElement("strong");
+    score.className = "highscore-score";
+    score.textContent = record.score.toLocaleString("pt-BR");
+
+    row.append(rank, player, score);
+    highScoreList.append(row);
+  });
+}
+
+function submitHighScore(game, score, difficulty, mode = "") {
+  if (!Object.prototype.hasOwnProperty.call(HIGH_SCORE_GAMES, game) ||
+      !Number.isSafeInteger(score) || score < 0) {
+    console.warn("Resultado inválido para o quadro de recordes.", { game, score });
+    return false;
+  }
+
+  const records = readHighScores()[game];
+  if (records.length >= 5 && score < records[records.length - 1].score) return false;
+
+  pendingHighScore = {
+    game,
+    score,
+    difficulty: String(difficulty || "—"),
+    mode,
+    date: new Date().toISOString()
+  };
+  highScoreFirstBadge.hidden = records.length > 0 && score < records[0].score;
+  highScoreEntrySummary.textContent =
+    `${HIGH_SCORE_GAMES[game]} · ${score.toLocaleString("pt-BR")} pontos`;
+  highScoreEntryError.textContent = "";
+  highScoreNameInput.value = "";
+  highScoreEntry.hidden = false;
+  highScoreNameInput.focus();
+  return true;
+}
+
+function savePendingHighScore(name) {
+  if (!pendingHighScore) return;
+
+  const cleanedName = name.trim().replace(/\s+/g, " ").slice(0, 12);
+  if (!cleanedName) {
+    highScoreEntryError.textContent = "Digite seu nome ou suas iniciais.";
+    highScoreNameInput.focus();
+    return;
+  }
+
+  const records = readHighScores();
+  const currentRecords = records[pendingHighScore.game];
+  if (currentRecords.length >= 5 &&
+      pendingHighScore.score < currentRecords[currentRecords.length - 1].score) {
+    highScoreEntryError.textContent = "Essa pontuação não está mais entre as cinco melhores.";
+    return;
+  }
+
+  records[pendingHighScore.game] = [...currentRecords, {
+    ...pendingHighScore,
+    name: cleanedName
+  }].sort(compareHighScores).slice(0, 5);
+
+  try {
+    window.localStorage.setItem(highScoresKey, JSON.stringify(records));
+  } catch (error) {
+    showMessage("Não foi possível salvar o recorde neste navegador.");
+    return;
+  }
+
+  selectedHighScoreGame = pendingHighScore.game;
+  pendingHighScore = null;
+  highScoreEntry.hidden = true;
+  highScoreEntryError.textContent = "";
+  renderHighScores();
+}
+
+function cancelHighScoreEntry() {
+  pendingHighScore = null;
+  highScoreEntry.hidden = true;
+  highScoreEntryError.textContent = "";
+}
 
 function readRecords() {
   let saved;
@@ -127,13 +360,58 @@ function updateScoreboard() {
 }
 
 function setDifficulty(difficulty) {
+  if (!Object.prototype.hasOwnProperty.call(difficultySettings, difficulty)) {
+    console.warn(`Dificuldade de Pong inválida: ${difficulty}`);
+    return;
+  }
+
   selectedDifficulty = difficulty;
+  setAIDifficulty(aiDifficultyByGameDifficulty[difficulty]);
   difficultyButtons.forEach((button) => {
     const isSelected = button.dataset.difficulty === difficulty;
     button.classList.toggle("is-selected", isSelected);
     button.setAttribute("aria-pressed", String(isSelected));
   });
   updateRecordsDisplay();
+}
+
+function setAIDifficulty(level) {
+  if (!Object.prototype.hasOwnProperty.call(AI_DIFFICULTIES, level)) {
+    console.warn(`Dificuldade da CPU inválida: ${level}`);
+    return false;
+  }
+
+  currentDifficulty = level;
+  return true;
+}
+
+function setGameMode(mode) {
+  if (!["cpu", "two-player"].includes(mode)) {
+    console.warn(`Modo de jogo do Pong inválido: ${mode}`);
+    return false;
+  }
+
+  gameMode = mode;
+  const isCPU = mode === "cpu";
+  gameModeButtons.forEach((button) => {
+    const isSelected = button.dataset.gameMode === mode;
+    button.classList.toggle("is-selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+  document.querySelector("#pong-mode-label").textContent = isCPU
+    ? "JOGADOR VS CPU"
+    : "2 JOGADORES";
+  canvas.setAttribute("aria-label", isCPU
+    ? "Jogo de Pong. Homem de Ferro usa W e S; a CPU controla a raquete do Capitão América."
+    : "Jogo de Pong para dois jogadores. Homem de Ferro usa W e S; Capitão América usa as setas para cima e para baixo.");
+  document.querySelector("#pong-help-text").textContent = isCPU
+    ? "Homem de Ferro: W / S • CPU: Capitão América"
+    : "Homem de Ferro: W / S • Capitão América: ↑ / ↓";
+  document.querySelector("#pong-desktop-help").textContent = isCPU
+    ? "JOGADOR — W / S • CPU — CAPITÃO AMÉRICA • PRIMEIRO A 10 PONTOS VENCE"
+    : "JOGADOR 1 — W / S • JOGADOR 2 — ↑ / ↓ • PRIMEIRO A 10 PONTOS VENCE";
+  capControls.hidden = isCPU;
+  return true;
 }
 
 function resizeCanvas() {
@@ -306,6 +584,14 @@ function awardPoint(winner) {
     winnerOverlay.hidden = false;
     gameState = "won";
     document.querySelector("#pong-pause-button").disabled = true;
+    if (victor === "iron" || gameMode === "two-player") {
+      window.MarvelArcadeHighScores.submit(
+        "pong",
+        Math.max(ironScore, capScore),
+        selectedDifficulty,
+        gameMode
+      );
+    }
     return;
   }
 
@@ -319,6 +605,23 @@ function awardPoint(winner) {
   createScoreBurst(scoreX, scoreY, scoreFlashColor);
 }
 
+function updateAIPaddle(delta) {
+  const settings = AI_DIFFICULTIES[currentDifficulty];
+  const ballMovingTowardCPU = ballVX > 0;
+  const targetY = ballMovingTowardCPU
+    ? ballY - paddleHeight / 2
+    : canvasHeight / 2 - paddleHeight / 2;
+  const cpuCenter = capY + paddleHeight / 2;
+  const difference = targetY - cpuCenter;
+
+  if (Math.abs(difference) > settings.deadZone) {
+    const speed = settings.maxSpeed * (ballMovingTowardCPU ? 1 : settings.returnSpeedMultiplier);
+    capY += Math.sign(difference) * Math.min(Math.abs(difference), speed * delta);
+  }
+
+  capY = clamp(capY, 0, canvasHeight - paddleHeight);
+}
+
 function updateGame(delta) {
   if (gameState !== "playing") return;
 
@@ -326,10 +629,14 @@ function updateGame(delta) {
   const paddleMove = settings.paddleSpeed * delta;
   if (keysDown.has("w") || touchControls.has("iron-up")) ironY -= paddleMove;
   if (keysDown.has("s") || touchControls.has("iron-down")) ironY += paddleMove;
-  if (keysDown.has("arrowup") || touchControls.has("cap-up")) capY -= paddleMove;
-  if (keysDown.has("arrowdown") || touchControls.has("cap-down")) capY += paddleMove;
+  if (gameMode === "cpu") {
+    updateAIPaddle(delta);
+  } else {
+    if (keysDown.has("arrowup") || touchControls.has("cap-up")) capY -= paddleMove;
+    if (keysDown.has("arrowdown") || touchControls.has("cap-down")) capY += paddleMove;
+    capY = clamp(capY, 0, canvasHeight - paddleHeight);
+  }
   ironY = clamp(ironY, 0, canvasHeight - paddleHeight);
-  capY = clamp(capY, 0, canvasHeight - paddleHeight);
 
   rallyGlow = Math.max(0, rallyGlow - delta * 2.8);
   scoreFlashTimer = Math.max(0, scoreFlashTimer - delta);
@@ -469,7 +776,9 @@ function drawGame() {
       const fadeOut = clamp((0.9 - pointTransitionElapsed) / 0.16, 0, 1);
       const messageAlpha = Math.min(fadeIn, fadeOut);
       const messageScale = 0.88 + 0.12 * clamp(pointTransitionElapsed / 0.18, 0, 1);
-      const message = pointScorer === "iron" ? "PONTO DO JOGADOR 1!" : "PONTO DO JOGADOR 2!";
+      const message = pointScorer === "iron"
+        ? (gameMode === "cpu" ? "PONTO DO HOMEM DE FERRO!" : "PONTO DO JOGADOR 1!")
+        : (gameMode === "cpu" ? "PONTO DA CPU!" : "PONTO DO JOGADOR 2!");
       context.save();
       context.globalAlpha = messageAlpha;
       context.translate(canvasWidth / 2, canvasHeight / 2 - 34);
@@ -529,11 +838,30 @@ playButtons.forEach((button) => {
 });
 
 scoresButton.addEventListener("click", () => {
-  showMessage("O quadro geral de recordes estará disponível em breve!");
+  renderHighScores();
+  highScoreList.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 difficultyButtons.forEach((button) => {
   button.addEventListener("click", () => setDifficulty(button.dataset.difficulty));
+});
+
+highScoreGameButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedHighScoreGame = button.dataset.highscoreGame;
+    renderHighScores();
+  });
+});
+
+highScoreEntryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  savePendingHighScore(highScoreNameInput.value);
+});
+highScoreEntryForm.addEventListener("keydown", (event) => event.stopPropagation());
+document.querySelector("#highscore-entry-cancel").addEventListener("click", cancelHighScoreEntry);
+
+gameModeButtons.forEach((button) => {
+  button.addEventListener("click", () => setGameMode(button.dataset.gameMode));
 });
 
 document.querySelector("#pong-start").addEventListener("click", () => resetMatch(true));
@@ -571,7 +899,8 @@ document.querySelector("#pong-resume").addEventListener("click", () => {
 document.addEventListener("keydown", (event) => {
   if (pongScreen.hidden) return;
   const key = event.key.toLowerCase();
-  if (["w", "s", "arrowup", "arrowdown"].includes(key)) {
+  if (["w", "s"].includes(key) ||
+      (gameMode === "two-player" && ["arrowup", "arrowdown"].includes(key))) {
     event.preventDefault();
     keysDown.add(key);
   }
@@ -607,3 +936,6 @@ document.addEventListener("visibilitychange", () => {
     document.querySelector("#pong-pause-button").textContent = "CONTINUAR";
   }
 });
+
+window.MarvelArcadeHighScores = { submit: submitHighScore };
+renderHighScores();

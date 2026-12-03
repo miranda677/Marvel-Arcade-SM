@@ -65,9 +65,9 @@
               <span class="art-label label-right">STAR<br>SHIELD</span>
             </div>
             <div class="card-copy">
-              <p class="game-tag">DUELO • 2 JOGADORES</p>
+              <p class="game-tag">1 OU 2 JOGADORES</p>
               <h3>MARVEL PONG</h3>
-              <p>Homem de Ferro contra Capitão América. Quem domina a arena?</p>
+              <p>Escolha entre enfrentar a CPU ou jogar com outra pessoa.</p>
               <button class="play-button" type="button" data-game="MARVEL PONG">JOGAR <span aria-hidden="true">→</span></button>
             </div>
           </article>
@@ -136,11 +136,21 @@
       <section class="scores-panel" id="recordes" aria-labelledby="scores-title">
         <div class="score-icon" aria-hidden="true">★</div>
         <div>
-          <p class="eyebrow">SEU NOME PODE ESTAR AQUI</p>
+          <p class="eyebrow">OS HERÓIS MAIS BEM COLOCADOS</p>
           <h2 id="scores-title">QUADRO DE RECORDES</h2>
-          <p>O placar dos melhores jogadores estará disponível em breve.</p>
+          <p>Confira o Top 5 de cada jogo do MARVEL ARCADE.</p>
         </div>
         <button class="scores-button" type="button">VER RECORDES <span aria-hidden="true">↗</span></button>
+        <div class="highscore-board">
+          <h3 id="highscore-game-title">MARVEL PONG · TOP 5</h3>
+          <div class="highscore-game-tabs" role="tablist" aria-label="Recordes por jogo">
+            <button type="button" class="highscore-game-tab is-selected" data-highscore-game="pong" role="tab" aria-selected="true">PONG</button>
+            <button type="button" class="highscore-game-tab" data-highscore-game="runner" role="tab" aria-selected="false">RUNNER</button>
+            <button type="button" class="highscore-game-tab" data-highscore-game="thor" role="tab" aria-selected="false">THOR</button>
+            <button type="button" class="highscore-game-tab" data-highscore-game="memory" role="tab" aria-selected="false">MEMORY</button>
+          </div>
+          <ol class="highscore-list" id="highscore-list" role="tabpanel" aria-live="polite"></ol>
+        </div>
       </section>
     </main>
 
@@ -163,7 +173,7 @@
       <main class="pong-main">
         <div class="pong-title-row">
           <div>
-            <p class="eyebrow"><span class="status-dot"></span> BATALHA DOS HERÓIS • 2 JOGADORES</p>
+            <p class="eyebrow"><span class="status-dot"></span> BATALHA DOS HERÓIS • <span id="pong-mode-label">JOGADOR VS CPU</span></p>
             <h1 id="pong-title">MARVEL <span>PONG</span></h1>
           </div>
           <div class="pong-records" aria-live="polite">
@@ -179,7 +189,7 @@
             <span class="score-separator">:</span>
             <div class="pong-player pong-player-cap"><span>CAPITÃO AMÉRICA</span><strong id="cap-score">0</strong></div>
           </div>
-          <canvas id="pong-canvas" aria-label="Jogo de Pong. Homem de Ferro usa W e S; Capitão América usa as setas para cima e para baixo."></canvas>
+          <canvas id="pong-canvas" aria-label="Jogo de Pong. Homem de Ferro usa W e S; a CPU controla a raquete do Capitão América."></canvas>
           <div class="pong-overlay" id="pong-menu">
             <div class="pong-dialog">
               <p class="eyebrow">ESCOLHA O NÍVEL DO DESAFIO</p>
@@ -189,7 +199,12 @@
                 <button type="button" class="difficulty-button is-selected" data-difficulty="medium" aria-pressed="true">MÉDIO</button>
                 <button type="button" class="difficulty-button" data-difficulty="hard" aria-pressed="false">DIFÍCIL</button>
               </div>
-              <p class="pong-help">Homem de Ferro: <kbd>W</kbd> <kbd>S</kbd> <span>•</span> Capitão América: <kbd>↑</kbd> <kbd>↓</kbd></p>
+              <p class="eyebrow">ESCOLHA O MODO DE JOGO</p>
+              <div class="game-mode-options" role="group" aria-label="Modo de jogo">
+                <button type="button" class="game-mode-button is-selected" data-game-mode="cpu" aria-pressed="true">CONTRA A IA</button>
+                <button type="button" class="game-mode-button" data-game-mode="two-player" aria-pressed="false">2 JOGADORES</button>
+              </div>
+              <p class="pong-help" id="pong-help-text">Homem de Ferro: <kbd>W</kbd> <kbd>S</kbd> <span>•</span> CPU: Capitão América</p>
               <button class="pong-button pong-button-primary" id="pong-start" type="button">INICIAR PARTIDA</button>
             </div>
           </div>
@@ -216,17 +231,17 @@
             <button type="button" data-control="iron-up" aria-label="Homem de Ferro para cima">▲</button>
             <button type="button" data-control="iron-down" aria-label="Homem de Ferro para baixo">▼</button>
           </div>
-          <div class="pong-actions">
-            <button class="pong-button pong-button-secondary" id="pong-pause-button" type="button" disabled>PAUSAR</button>
-            <button class="pong-button pong-button-secondary" id="pong-reset" type="button">REINICIAR</button>
-          </div>
-          <div class="mobile-player-controls cap-controls" aria-label="Controles do Capitão América">
+          <div class="mobile-player-controls cap-controls" id="cap-controls" aria-label="Controles do Capitão América" hidden>
             <span>CAPITÃO AMÉRICA</span>
             <button type="button" data-control="cap-up" aria-label="Capitão América para cima">▲</button>
             <button type="button" data-control="cap-down" aria-label="Capitão América para baixo">▼</button>
           </div>
+          <div class="pong-actions">
+            <button class="pong-button pong-button-secondary" id="pong-pause-button" type="button" disabled>PAUSAR</button>
+            <button class="pong-button pong-button-secondary" id="pong-reset" type="button">REINICIAR</button>
+          </div>
         </div>
-        <p class="pong-desktop-help">JOGADOR 1 — W / S <span>•</span> JOGADOR 2 — ↑ / ↓ <span>•</span> PRIMEIRO A 10 PONTOS VENCE</p>
+        <p class="pong-desktop-help" id="pong-desktop-help">JOGADOR — W / S <span>•</span> CPU — CAPITÃO AMÉRICA <span>•</span> PRIMEIRO A 10 PONTOS VENCE</p>
       </main>
     </div>
   </section>
@@ -537,6 +552,24 @@
       <footer class="memory-footer"><span>MARVEL MEMORY</span><span>PERSONAGENS E ARTES ORIGINAIS</span></footer>
     </div>
   </section>
+
+  <div class="highscore-entry" id="highscore-entry" hidden>
+    <section class="highscore-entry-dialog" role="dialog" aria-modal="true" aria-labelledby="highscore-entry-title">
+      <p class="highscore-first-badge" id="highscore-first-badge" hidden>NOVO RECORDE!</p>
+      <p class="eyebrow">MISSÃO CONCLUÍDA</p>
+      <h2 id="highscore-entry-title">ENTRE NO QUADRO</h2>
+      <p class="highscore-entry-summary" id="highscore-entry-summary"></p>
+      <form id="highscore-entry-form">
+        <label for="highscore-player-name">SEU NOME OU INICIAIS</label>
+        <input id="highscore-player-name" name="playerName" type="text" maxlength="12" autocomplete="nickname" required>
+        <p class="highscore-entry-error" id="highscore-entry-error" role="alert"></p>
+        <div class="highscore-entry-actions">
+          <button class="pong-button pong-button-primary" type="submit">SALVAR RECORDE</button>
+          <button class="pong-button pong-button-secondary" id="highscore-entry-cancel" type="button">AGORA NÃO</button>
+        </div>
+      </form>
+    </section>
+  </div>
 
   <div class="toast" id="site-message" role="status" aria-live="polite"></div>
 </body>

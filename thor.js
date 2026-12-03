@@ -822,6 +822,7 @@ function endThorGame() {
   thorGameOver.hidden = false;
   document.querySelector("#thor-final-score").textContent = thorScore.toLocaleString("pt-BR");
   const isNewRecord = saveThorRecord();
+  window.MarvelArcadeHighScores.submit("thor", thorScore, thorDifficulty);
   document.querySelector("#thor-record-message").textContent = isNewRecord
     ? "NOVO RECORDE CÓSMICO!"
     : `Melhor nesta dificuldade: ${thorBestElement.textContent} pontos.`;

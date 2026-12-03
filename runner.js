@@ -576,6 +576,7 @@ function endRunner() {
   const oldBest = readRunnerRecords()[runnerDifficulty];
   const isNewRecord = runnerPoints > oldBest;
   saveRunnerRecord();
+  window.MarvelArcadeHighScores.submit("runner", runnerPoints, runnerDifficulty);
   document.querySelector("#runner-record-message").textContent =
     isNewRecord ? "NOVO RECORDE! Excelente corrida, herói!" : `Seu melhor nesta dificuldade: ${Math.max(oldBest, runnerPoints).toLocaleString("pt-BR")} pontos.`;
   document.querySelector("#runner-pause-button").disabled = true;

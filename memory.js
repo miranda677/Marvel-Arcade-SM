@@ -365,6 +365,7 @@ function completeMemoryGame() {
     memoryRecords[memoryDifficulty].toLocaleString("pt-BR");
   memoryVictory.hidden = false;
   document.querySelector("#memory-again").focus();
+  window.MarvelArcadeHighScores.submit("memory", score, memoryDifficulty);
 }
 
 function toggleMemoryPause() {
